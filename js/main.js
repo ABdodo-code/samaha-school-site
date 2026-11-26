@@ -54,4 +54,15 @@
   document.querySelectorAll('.tile button').forEach(function(b){b.addEventListener('click',function(){last=b;lbi.src=b.querySelector('img').src;lbi.alt=b.querySelector('img').alt;lbc.textContent=b.dataset.cap;lb.classList.add('open');document.getElementById('lbx').focus();});});
   lb.addEventListener('click',function(e){if(e.target!==lbi)closeLb();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
+
+  var bar=document.getElementById('progressBar');
+  var header=document.getElementById('siteHeader');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    if(bar){bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
+    if(header){header.classList.toggle('scrolled',h.scrollTop>10);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
 })();
